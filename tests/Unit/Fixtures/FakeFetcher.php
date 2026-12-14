@@ -27,7 +27,7 @@ class FakeFetcher implements Fetcher
         $this->optionalOption = $optionalOption;
     }
 
-    public function fetch(string $path, string $domainAlias = null)
+    public function fetch(string $path, ?string $domainAlias = null)
     {
         return null;
     }

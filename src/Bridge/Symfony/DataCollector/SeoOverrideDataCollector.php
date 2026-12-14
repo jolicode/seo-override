@@ -18,12 +18,12 @@ use Symfony\Component\HttpKernel\DataCollector\LateDataCollectorInterface;
 
 class SeoOverrideDataCollector extends DataCollector implements LateDataCollectorInterface
 {
-    const STATUS_NOT_RUN = 'not run';
-    const STATUS_BLACKLISTED = 'blacklisted';
-    const STATUS_NOT_MATCHED = 'not_match';
-    const STATUS_MATCHED = 'matched';
+    public const STATUS_NOT_RUN = 'not run';
+    public const STATUS_BLACKLISTED = 'blacklisted';
+    public const STATUS_NOT_MATCHED = 'not_match';
+    public const STATUS_MATCHED = 'matched';
 
-    const STATUS_LABELS = [
+    public const STATUS_LABELS = [
         self::STATUS_NOT_RUN => 'not run',
         self::STATUS_BLACKLISTED => 'blacklisted',
         self::STATUS_NOT_MATCHED => 'not matched',
@@ -40,25 +40,16 @@ class SeoOverrideDataCollector extends DataCollector implements LateDataCollecto
         $this->seoManager = $seoManager;
     }
 
-    /**
-     * {@inheritdoc}
-     */
-    public function lateCollect()
+    public function lateCollect(): void
     {
         $this->data = $this->seoManager->getData();
     }
 
-    /**
-     * {@inheritdoc}
-     */
-    public function collect(Request $request, Response $response, \Throwable $exception = null)
+    public function collect(Request $request, Response $response, ?\Throwable $exception = null): void
     {
     }
 
-    /**
-     * {@inheritdoc}
-     */
-    public function reset()
+    public function reset(): void
     {
         $this->data = [];
     }
@@ -103,9 +94,6 @@ class SeoOverrideDataCollector extends DataCollector implements LateDataCollecto
         return $this->data['domain_alias'];
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getName(): string
     {
         return 'seo-override';

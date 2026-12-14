@@ -48,7 +48,7 @@ class Seo
     /**
      * @param string $title
      */
-    public function setTitle($title)
+    public function setTitle($title): void
     {
         $this->title = $title;
     }
@@ -64,7 +64,7 @@ class Seo
     /**
      * @param string $description
      */
-    public function setDescription($description)
+    public function setDescription($description): void
     {
         $this->description = $description;
     }
@@ -80,7 +80,7 @@ class Seo
     /**
      * @param string $keywords
      */
-    public function setKeywords($keywords)
+    public function setKeywords($keywords): void
     {
         $this->keywords = $keywords;
     }
@@ -96,7 +96,7 @@ class Seo
     /**
      * @param string $robots
      */
-    public function setRobots($robots)
+    public function setRobots($robots): void
     {
         $this->robots = $robots;
     }
@@ -112,7 +112,7 @@ class Seo
     /**
      * @param string $canonical
      */
-    public function setCanonical($canonical)
+    public function setCanonical($canonical): void
     {
         $this->canonical = $canonical;
     }
@@ -128,7 +128,7 @@ class Seo
     /**
      * @param string $ogTitle
      */
-    public function setOgTitle($ogTitle)
+    public function setOgTitle($ogTitle): void
     {
         $this->ogTitle = $ogTitle;
     }
@@ -144,7 +144,7 @@ class Seo
     /**
      * @param string $ogDescription
      */
-    public function setOgDescription($ogDescription)
+    public function setOgDescription($ogDescription): void
     {
         $this->ogDescription = $ogDescription;
     }

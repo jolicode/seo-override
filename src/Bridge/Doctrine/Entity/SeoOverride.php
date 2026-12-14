@@ -40,7 +40,7 @@ class SeoOverride
 
     public function __construct()
     {
-        $this->seo = new Seo;
+        $this->seo = new Seo();
     }
 
     public function getId()
@@ -53,7 +53,7 @@ class SeoOverride
         return $this->path;
     }
 
-    public function setPath(string $path)
+    public function setPath(string $path): void
     {
         $this->path = $path;
         $this->hashedPath = sha1($path);
@@ -69,7 +69,7 @@ class SeoOverride
         return $this->domainAlias;
     }
 
-    public function setDomainAlias(string $domainAlias = null)
+    public function setDomainAlias(?string $domainAlias = null): void
     {
         $this->domainAlias = $domainAlias;
     }
@@ -79,7 +79,7 @@ class SeoOverride
         return $this->seo;
     }
 
-    public function setSeo(Seo $seo)
+    public function setSeo(Seo $seo): void
     {
         $this->seo = $seo;
     }

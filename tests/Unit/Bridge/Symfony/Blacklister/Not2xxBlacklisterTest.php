@@ -28,7 +28,7 @@ class Not2xxBlacklisterTest extends TestCase
         $this->blacklister = new Not2xxBlacklister();
     }
 
-    public function testItBlacklistsNon2xxResponses()
+    public function testItBlacklistsNon2xxResponses(): void
     {
         $request = new Request();
 
@@ -45,7 +45,7 @@ class Not2xxBlacklisterTest extends TestCase
         self::assertTrue($this->blacklister->isBlacklisted($request, $response));
     }
 
-    public function testItDoesNotBlacklist2xxResponses()
+    public function testItDoesNotBlacklist2xxResponses(): void
     {
         $request = new Request();
 

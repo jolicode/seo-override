@@ -21,7 +21,7 @@ class SeoManagerTest extends TestCase
 {
     use ProphecyTrait;
 
-    public function testItUpdatesFullSeoFromFetcher()
+    public function testItUpdatesFullSeoFromFetcher(): void
     {
         $seo = new Seo();
         $seo->setTitle('new title');
@@ -54,7 +54,7 @@ class SeoManagerTest extends TestCase
         self::assertSame('new og:description', $seoManager->getSeo()->getOgDescription());
     }
 
-    public function testItUpdatesPartialSeo()
+    public function testItUpdatesPartialSeo(): void
     {
         $seo1 = new Seo();
         $seo1->setTitle('title1');
@@ -88,7 +88,7 @@ class SeoManagerTest extends TestCase
         self::assertSame('og:description1', $seoManager->getSeo()->getOgDescription());
     }
 
-    public function testItRespectsPriorityInFetcher()
+    public function testItRespectsPriorityInFetcher(): void
     {
         $seo1 = new Seo();
         $seo1->setTitle('title1');
@@ -112,7 +112,7 @@ class SeoManagerTest extends TestCase
         self::assertSame('title1', $seoManager->getSeo()->getTitle());
     }
 
-    public function testItDeterminesDomainAlias()
+    public function testItDeterminesDomainAlias(): void
     {
         $seo = new Seo();
         $seo->setTitle('title');
@@ -132,7 +132,7 @@ class SeoManagerTest extends TestCase
         self::assertSame('title', $seoManager->getSeo()->getTitle());
     }
 
-    public function testItRespectsPriorityInDomainAlias()
+    public function testItRespectsPriorityInDomainAlias(): void
     {
         $seo = new Seo();
         $seo->setTitle('title');
@@ -152,7 +152,7 @@ class SeoManagerTest extends TestCase
         self::assertSame('title', $seoManager->getSeo()->getTitle());
     }
 
-    public function testItLooksForCatchAllDomainWhenNoOverrideFound()
+    public function testItLooksForCatchAllDomainWhenNoOverrideFound(): void
     {
         $seo = new Seo();
         $seo->setTitle('title');
@@ -172,7 +172,7 @@ class SeoManagerTest extends TestCase
         self::assertSame('title', $seoManager->getSeo()->getTitle());
     }
 
-    public function testItOverridesHtml()
+    public function testItOverridesHtml(): void
     {
         $seo = new Seo();
         $seo->setTitle('new title');
@@ -217,7 +217,7 @@ HTML;
         self::assertSame($expected, $seoManager->overrideHtml($html));
     }
 
-    public function testItOverridesHtmlWithNewLines()
+    public function testItOverridesHtmlWithNewLines(): void
     {
         $seo = new Seo();
         $seo->setTitle('new title');
@@ -251,7 +251,7 @@ HTML;
         self::assertSame($expected, $seoManager->overrideHtml($html));
     }
 
-    public function testItDoesNotOverrideHtmlWhenNoOverride()
+    public function testItDoesNotOverrideHtmlWhenNoOverride(): void
     {
         $seoManager = new SeoManager([], []);
 
@@ -273,7 +273,7 @@ HTML;
         self::assertSame($html, $seoManager->overrideHtml($html));
     }
 
-    public function testItUpdatesSeoAndOverridesHtml()
+    public function testItUpdatesSeoAndOverridesHtml(): void
     {
         $seo = new Seo();
         $seo->setTitle('new title');
@@ -308,14 +308,14 @@ HTML;
         self::assertSame($expected, $seoManager->updateAndOverride($html, '/', 'www.example.com'));
     }
 
-    public function testItHasADefaultEncoding()
+    public function testItHasADefaultEncoding(): void
     {
         $seoManager = new SeoManager([], []);
 
         self::assertSame('UTF-8', $seoManager->getEncoding());
     }
 
-    public function testItCanUseAnotherEncoding()
+    public function testItCanUseAnotherEncoding(): void
     {
         $seoManager = new SeoManager([], []);
         $seoManager->setEncoding('KOI8-R');

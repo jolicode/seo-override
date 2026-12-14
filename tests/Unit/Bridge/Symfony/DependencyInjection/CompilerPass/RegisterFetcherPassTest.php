@@ -50,7 +50,7 @@ class RegisterFetcherPassTest extends TestCase
         $this->container->getParameterBag()->willReturn($this->parameterBag->reveal());
     }
 
-    public function testItThrowsExceptionWithTagNotDefiningAlias()
+    public function testItThrowsExceptionWithTagNotDefiningAlias(): void
     {
         $tags = [
             'service1' => [
@@ -71,7 +71,7 @@ class RegisterFetcherPassTest extends TestCase
         }
     }
 
-    public function testItThrowsExceptionWithAliasUsedMultipleTimes()
+    public function testItThrowsExceptionWithAliasUsedMultipleTimes(): void
     {
         $tags = [
             'service1' => [
@@ -96,7 +96,7 @@ class RegisterFetcherPassTest extends TestCase
         }
     }
 
-    public function testItAcceptsNoConfiguredFetchers()
+    public function testItAcceptsNoConfiguredFetchers(): void
     {
         $tags = [
             'service1' => [
@@ -120,7 +120,7 @@ class RegisterFetcherPassTest extends TestCase
         $this->compilerPass->process($this->container->reveal());
     }
 
-    public function testItThrowsExceptionWithUnknownFetcher()
+    public function testItThrowsExceptionWithUnknownFetcher(): void
     {
         $fetchersConfiguration = [
             [
@@ -147,7 +147,7 @@ class RegisterFetcherPassTest extends TestCase
         }
     }
 
-    public function testItThrowsExceptionWhenMissingMandatoryOptionForFetcher()
+    public function testItThrowsExceptionWhenMissingMandatoryOptionForFetcher(): void
     {
         $fetchersConfiguration = [
             [
@@ -175,7 +175,7 @@ class RegisterFetcherPassTest extends TestCase
         }
     }
 
-    public function testItConfiguresOptionForFetcher()
+    public function testItConfiguresOptionForFetcher(): void
     {
         $fetchersConfiguration = [
             [
@@ -215,7 +215,7 @@ class RegisterFetcherPassTest extends TestCase
         $this->compilerPass->process($this->container->reveal());
     }
 
-    public function testItThrowsExceptionWithUnknownOptionForFetcher()
+    public function testItThrowsExceptionWithUnknownOptionForFetcher(): void
     {
         $fetchersConfiguration = [
             [
@@ -248,7 +248,7 @@ class RegisterFetcherPassTest extends TestCase
         }
     }
 
-    public function testItPreservesFetcherOrder()
+    public function testItPreservesFetcherOrder(): void
     {
         $fetchersConfiguration = [
             [
@@ -330,7 +330,7 @@ class RegisterFetcherPassTest extends TestCase
         $this->compilerPass->process($this->container->reveal());
     }
 
-    public function testItDefinesFetcherMappingWhenInDebug()
+    public function testItDefinesFetcherMappingWhenInDebug(): void
     {
         $fetchersConfiguration = [
             [

@@ -31,10 +31,10 @@ class RegisterBlacklisterPass extends AbstractRegisterServicePass
         return 'seo_override.blacklisters_configuration';
     }
 
-    protected function processServiceList(ContainerBuilder $container, array $serviceDefinitionsByType)
+    protected function processServiceList(ContainerBuilder $container, array $serviceDefinitionsByType): void
     {
         if ($container->hasParameter('kernel.debug') && $container->getParameter('kernel.debug')) {
-            $container->setParameter('seo_override.blacklisters_mapping', array_map(function (Definition $definition) {
+            $container->setParameter('seo_override.blacklisters_mapping', array_map(static function (Definition $definition) {
                 return $definition->getClass();
             }, $serviceDefinitionsByType));
         }

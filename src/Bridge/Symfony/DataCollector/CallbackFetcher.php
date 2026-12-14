@@ -28,7 +28,7 @@ class CallbackFetcher implements Fetcher
         $this->callback = $callback;
     }
 
-    public function fetch(string $path, string $domainAlias = null): ?Seo
+    public function fetch(string $path, ?string $domainAlias = null): ?Seo
     {
         $seo = $this->fetcher->fetch($path, $domainAlias);
 

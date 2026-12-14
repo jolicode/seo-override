@@ -2,6 +2,12 @@
 
 ## Not yet released
 
+* Add support for Symfony 7 and 8
+* Add support for Doctrine ORM 3 and DoctrineBundle 3
+* Fix PHP 8.4 deprecations (implicitly nullable parameters)
+* Drop support for Symfony < 5.4
+* Drop support for PHP 7
+
 ## 0.7.1 (2024-09-25)
 
 * Fix PropertyAccessor error when using SeoOverride with EasyAdmin 4

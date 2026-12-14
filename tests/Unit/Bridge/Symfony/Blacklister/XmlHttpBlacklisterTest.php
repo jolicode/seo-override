@@ -28,7 +28,7 @@ class XmlHttpBlacklisterTest extends TestCase
         $this->blacklister = new XmlHttpBlacklister();
     }
 
-    public function testItBlacklistsXmlHttpRequests()
+    public function testItBlacklistsXmlHttpRequests(): void
     {
         $request = new Request();
         $request->headers->set('X-Requested-With', 'XMLHttpRequest');
@@ -36,7 +36,7 @@ class XmlHttpBlacklisterTest extends TestCase
         self::assertTrue($this->blacklister->isBlacklisted($request, new Response()));
     }
 
-    public function testItDoesNotBlacklistNotXmlHttpRequests()
+    public function testItDoesNotBlacklistNotXmlHttpRequests(): void
     {
         $request = new Request();
 

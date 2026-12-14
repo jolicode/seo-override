@@ -5,4 +5,8 @@
 composer.lock
 
 .php_cs.cache
+.php-cs-fixer.cache
 .phpunit.result.cache
+
+tests/Functional/Fixtures/symfony/config/reference.php
+tests/Functional/Fixtures/symfony/config/schema.json

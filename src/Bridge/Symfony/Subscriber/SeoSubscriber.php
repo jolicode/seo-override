@@ -15,7 +15,6 @@ use Joli\SeoOverride\Bridge\Symfony\Blacklister;
 use Joli\SeoOverride\SeoManager;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
-use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\HttpKernel\KernelEvents;
 
 class SeoSubscriber implements EventSubscriberInterface
@@ -36,9 +35,9 @@ class SeoSubscriber implements EventSubscriberInterface
         $this->blacklister = $blacklister;
     }
 
-    public function onKernelResponse(ResponseEvent $event)
+    public function onKernelResponse(ResponseEvent $event): void
     {
-        if (HttpKernelInterface::MASTER_REQUEST === $event->getRequestType()) {
+        if ($event->isMainRequest()) {
             $path = $event->getRequest()->getPathInfo();
             $domain = $event->getRequest()->getHost();
 
@@ -59,9 +58,6 @@ class SeoSubscriber implements EventSubscriberInterface
         }
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public static function getSubscribedEvents(): array
     {
         return [

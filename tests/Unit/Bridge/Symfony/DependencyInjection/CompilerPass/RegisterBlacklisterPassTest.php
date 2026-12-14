@@ -50,7 +50,7 @@ class RegisterBlacklisterPassTest extends TestCase
         $this->container->getParameterBag()->willReturn($this->parameterBag->reveal());
     }
 
-    public function testItThrowsExceptionWithTagNotDefiningAlias()
+    public function testItThrowsExceptionWithTagNotDefiningAlias(): void
     {
         $tags = [
             'service1' => [
@@ -71,7 +71,7 @@ class RegisterBlacklisterPassTest extends TestCase
         }
     }
 
-    public function testItThrowsExceptionWithAliasUsedMultipleTimes()
+    public function testItThrowsExceptionWithAliasUsedMultipleTimes(): void
     {
         $tags = [
             'service1' => [
@@ -96,7 +96,7 @@ class RegisterBlacklisterPassTest extends TestCase
         }
     }
 
-    public function testItAcceptsNoConfiguredBlacklisters()
+    public function testItAcceptsNoConfiguredBlacklisters(): void
     {
         $tags = [
             'service1' => [
@@ -116,7 +116,7 @@ class RegisterBlacklisterPassTest extends TestCase
         $this->compilerPass->process($this->container->reveal());
     }
 
-    public function testItThrowsExceptionWithUnknownBlacklister()
+    public function testItThrowsExceptionWithUnknownBlacklister(): void
     {
         $blacklistersConfiguration = [
             [
@@ -143,7 +143,7 @@ class RegisterBlacklisterPassTest extends TestCase
         }
     }
 
-    public function testItThrowsExceptionWhenMissingMandatoryOptionForBlacklister()
+    public function testItThrowsExceptionWhenMissingMandatoryOptionForBlacklister(): void
     {
         $blacklistersConfiguration = [
             [
@@ -171,7 +171,7 @@ class RegisterBlacklisterPassTest extends TestCase
         }
     }
 
-    public function testItConfiguresOptionForBlacklister()
+    public function testItConfiguresOptionForBlacklister(): void
     {
         $blacklistersConfiguration = [
             [
@@ -212,7 +212,7 @@ class RegisterBlacklisterPassTest extends TestCase
         $this->compilerPass->process($this->container->reveal());
     }
 
-    public function testItThrowsExceptionWithUnknownOptionForBlacklister()
+    public function testItThrowsExceptionWithUnknownOptionForBlacklister(): void
     {
         $blacklistersConfiguration = [
             [
@@ -245,7 +245,7 @@ class RegisterBlacklisterPassTest extends TestCase
         }
     }
 
-    public function testItDefinesBlacklisterMappingWhenInDebug()
+    public function testItDefinesBlacklisterMappingWhenInDebug(): void
     {
         $blacklistersConfiguration = [
             [

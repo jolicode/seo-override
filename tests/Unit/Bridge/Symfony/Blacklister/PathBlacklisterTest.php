@@ -28,7 +28,7 @@ class PathBlacklisterTest extends TestCase
         $this->blacklister = new PathBlacklister('^/(admin|account)');
     }
 
-    public function testItBlacklistsMatchingRequests()
+    public function testItBlacklistsMatchingRequests(): void
     {
         $response = new Response(200);
 
@@ -48,7 +48,7 @@ class PathBlacklisterTest extends TestCase
         self::assertTrue($this->blacklister->isBlacklisted($request, $response));
     }
 
-    public function testItDoesNotBlacklistNotMatchingRequests()
+    public function testItDoesNotBlacklistNotMatchingRequests(): void
     {
         $response = new Response(200);
 

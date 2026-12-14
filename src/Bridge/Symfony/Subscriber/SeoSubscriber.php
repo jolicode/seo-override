@@ -35,7 +35,7 @@ class SeoSubscriber implements EventSubscriberInterface
         $this->blacklister = $blacklister;
     }
 
-    public function onKernelResponse(ResponseEvent $event)
+    public function onKernelResponse(ResponseEvent $event): void
     {
         if ($event->isMainRequest()) {
             $path = $event->getRequest()->getPathInfo();
@@ -58,9 +58,6 @@ class SeoSubscriber implements EventSubscriberInterface
         }
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public static function getSubscribedEvents(): array
     {
         return [

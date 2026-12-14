@@ -47,12 +47,12 @@ class PhpFetcher implements Fetcher
 
                 if (!\is_array($overrides)) {
                     if ($this->strict) {
-                        throw new \LogicException(sprintf('Included file "%s" should return an array', $this->includePath));
+                        throw new \LogicException(\sprintf('Included file "%s" should return an array', $this->includePath));
                     }
                     $overrides = [];
                 }
             } elseif ($this->strict) {
-                throw new \LogicException(sprintf('No file to include was found at "%s"', $this->includePath));
+                throw new \LogicException(\sprintf('No file to include was found at "%s"', $this->includePath));
             }
 
             $this->inMemoryFetcher = new InMemoryFetcher($overrides);

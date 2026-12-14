@@ -32,7 +32,6 @@ class SeoManager
     /**
      * @param Fetcher[] $fetchers
      * @param string[]  $domains
-     * @param Seo       $seo
      */
     public function __construct(array $fetchers, array $domains, ?Seo $seo = null)
     {
@@ -46,7 +45,7 @@ class SeoManager
         return $this->encoding;
     }
 
-    public function setEncoding(string $encoding)
+    public function setEncoding(string $encoding): void
     {
         $this->encoding = $encoding;
     }
@@ -158,7 +157,7 @@ class SeoManager
     /**
      * Merge the given Seo data inside the current one.
      */
-    private function mergeSeo(Seo $seo)
+    private function mergeSeo(Seo $seo): void
     {
         if ($seo->getTitle()) {
             $this->seo->setTitle($seo->getTitle());

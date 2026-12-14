@@ -43,7 +43,7 @@ class DoctrineFetcherTest extends TestCase
         $manager->getRepository(SeoOverride::class)->willReturn($this->repository->reveal());
     }
 
-    public function testItReturnsNullWithNoMatchingOverridesForGivenDomain()
+    public function testItReturnsNullWithNoMatchingOverridesForGivenDomain(): void
     {
         $this->repository->findOneForPathAndDomain('/url1', 'domain_alias_1')->willReturn(null);
 
@@ -52,7 +52,7 @@ class DoctrineFetcherTest extends TestCase
         self::assertNull($fetcher->fetch('/url1', 'domain_alias_1'));
     }
 
-    public function testItReturnsNullWithNoMatchingOverridesForCatchAllDomain()
+    public function testItReturnsNullWithNoMatchingOverridesForCatchAllDomain(): void
     {
         $this->repository->findOneForPathAndDomain('/url1', null)->willReturn(null);
 
@@ -61,7 +61,7 @@ class DoctrineFetcherTest extends TestCase
         self::assertNull($fetcher->fetch('/url1', null));
     }
 
-    public function testItReturnsSeoWithMatchingOverrides()
+    public function testItReturnsSeoWithMatchingOverrides(): void
     {
         $expectedSeo = new Seo();
         $seoOverride = new SeoOverride();

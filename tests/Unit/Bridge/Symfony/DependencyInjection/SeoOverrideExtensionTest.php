@@ -29,7 +29,7 @@ class SeoOverrideExtensionTest extends TestCase
         $this->extension = new SeoOverrideExtension();
     }
 
-    public function testItHasADefaultConfiguration()
+    public function testItHasADefaultConfiguration(): void
     {
         $container = new ContainerBuilder();
         $this->extension->load([], $container);
@@ -53,7 +53,7 @@ class SeoOverrideExtensionTest extends TestCase
         self::assertSame([], $container->getParameter('seo_override.blacklisters_configuration'));
     }
 
-    public function testItSupportsFetcherConfiguration()
+    public function testItSupportsFetcherConfiguration(): void
     {
         $container = new ContainerBuilder();
         $this->extension->load([
@@ -83,7 +83,7 @@ class SeoOverrideExtensionTest extends TestCase
         self::assertSame('hello world', $fetchers[0]['option1']);
     }
 
-    public function testItPreservesFetchersOrder()
+    public function testItPreservesFetchersOrder(): void
     {
         $container = new ContainerBuilder();
         $this->extension->load([
@@ -123,7 +123,7 @@ class SeoOverrideExtensionTest extends TestCase
         self::assertSame('fetcher3', $fetchers[2]['type']);
     }
 
-    public function testItSupportsShortSyntaxForFetcher()
+    public function testItSupportsShortSyntaxForFetcher(): void
     {
         $container = new ContainerBuilder();
         $this->extension->load([
@@ -145,7 +145,7 @@ class SeoOverrideExtensionTest extends TestCase
         self::assertSame('fetcher1', $fetchers[0]['type']);
     }
 
-    public function testItDoesNotLoadDoctrineServiceWhenFetcherNotConfigured()
+    public function testItDoesNotLoadDoctrineServiceWhenFetcherNotConfigured(): void
     {
         $container = new ContainerBuilder();
         $this->extension->load([
@@ -159,7 +159,7 @@ class SeoOverrideExtensionTest extends TestCase
         self::assertFalse($container->has('seo_override.fetcher.doctrine'));
     }
 
-    public function testItLoadsDoctrineServiceWhenFetcherConfigured()
+    public function testItLoadsDoctrineServiceWhenFetcherConfigured(): void
     {
         $container = new ContainerBuilder();
         $this->extension->load([
@@ -173,7 +173,7 @@ class SeoOverrideExtensionTest extends TestCase
         self::assertTrue($container->has('seo_override.fetcher.doctrine'));
     }
 
-    public function testItSupportsDomainsConfiguration()
+    public function testItSupportsDomainsConfiguration(): void
     {
         $container = new ContainerBuilder();
         $this->extension->load([
@@ -194,7 +194,7 @@ class SeoOverrideExtensionTest extends TestCase
         self::assertSame('example.fr', $parameters['domain1']);
     }
 
-    public function testItPreservesDomainsOrder()
+    public function testItPreservesDomainsOrder(): void
     {
         $container = new ContainerBuilder();
         $this->extension->load([
@@ -224,7 +224,7 @@ class SeoOverrideExtensionTest extends TestCase
         self::assertSame('example.es', array_shift($parameters));
     }
 
-    public function testItDecoratesManagerWhenInDebug()
+    public function testItDecoratesManagerWhenInDebug(): void
     {
         $container = new ContainerBuilder();
         $container->setParameter('kernel.debug', true);
@@ -236,7 +236,7 @@ class SeoOverrideExtensionTest extends TestCase
         self::assertInstanceOf(DebugSeoManager::class, $container->get('seo_override.manager'));
     }
 
-    public function testItSetEncodingWhenSpecified()
+    public function testItSetEncodingWhenSpecified(): void
     {
         $container = new ContainerBuilder();
         $this->extension->load([
@@ -253,7 +253,7 @@ class SeoOverrideExtensionTest extends TestCase
         self::assertSame('KOI8-R', $manager->getEncoding());
     }
 
-    public function testItSupportsBlacklistConfiguration()
+    public function testItSupportsBlacklistConfiguration(): void
     {
         $container = new ContainerBuilder();
         $this->extension->load([
@@ -283,7 +283,7 @@ class SeoOverrideExtensionTest extends TestCase
         self::assertSame('hello world', $blacklisters[0]['option1']);
     }
 
-    public function testItSupportsShortSyntaxForBlacklist()
+    public function testItSupportsShortSyntaxForBlacklist(): void
     {
         $container = new ContainerBuilder();
         $this->extension->load([
@@ -305,7 +305,7 @@ class SeoOverrideExtensionTest extends TestCase
         self::assertSame('blacklister1', $blacklisters[0]['type']);
     }
 
-    public function testItSupportsBlacklistDeactivation()
+    public function testItSupportsBlacklistDeactivation(): void
     {
         $container = new ContainerBuilder();
         $this->extension->load([

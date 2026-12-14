@@ -26,7 +26,7 @@ class NotMethodBlacklisterTest extends TestCase
         parent::setUp();
     }
 
-    public function testItBlacklistsNotAcceptedMethodRequests()
+    public function testItBlacklistsNotAcceptedMethodRequests(): void
     {
         $request = new Request();
         $request->setMethod('put');
@@ -36,7 +36,7 @@ class NotMethodBlacklisterTest extends TestCase
         self::assertTrue($blacklister->isBlacklisted($request, new Response()));
     }
 
-    public function testItDoesNotBlacklistAcceptedMethodRequests()
+    public function testItDoesNotBlacklistAcceptedMethodRequests(): void
     {
         $request = new Request();
         $request->setMethod('get');

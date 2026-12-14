@@ -45,9 +45,6 @@ class SeoManager extends BaseSeoManager
         return $this->data;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function updateSeo(string $path, string $domain): Seo
     {
         $this->data['path'] = $path;
@@ -62,15 +59,12 @@ class SeoManager extends BaseSeoManager
         return parent::updateSeo($path, $domain);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function fetch(Fetcher $fetcher, string $path, ?string $domainAlias = null): ?Seo
     {
         $callback = function (string $path, ?string $domainAlias = null, ?Seo $seo = null) use ($fetcher) {
             $this->data['fetchers'][] = [
-                'type' => array_search(\get_class($fetcher), $this->fetchersMapping, true),
-                'class' => \get_class($fetcher),
+                'type' => array_search($fetcher::class, $this->fetchersMapping, true),
+                'class' => $fetcher::class,
                 'matched' => $seo instanceof Seo,
                 'domain_alias' => $domainAlias,
             ];
@@ -84,8 +78,8 @@ class SeoManager extends BaseSeoManager
             $this->data['status'] = SeoOverrideDataCollector::STATUS_MATCHED;
             $this->data['seo_versions'][] = [
                 'seo' => clone $seo,
-                'fetcher_type' => array_search(\get_class($fetcher), $this->fetchersMapping, true),
-                'fetcher_class' => \get_class($fetcher),
+                'fetcher_type' => array_search($fetcher::class, $this->fetchersMapping, true),
+                'fetcher_class' => $fetcher::class,
                 'origin' => 'from fetcher',
             ];
         }
@@ -93,9 +87,6 @@ class SeoManager extends BaseSeoManager
         return $seo;
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function overrideHtml(string $html): string
     {
         if (SeoOverrideDataCollector::STATUS_NOT_RUN === $this->data['status']) {
@@ -105,9 +96,6 @@ class SeoManager extends BaseSeoManager
         return parent::overrideHtml($html);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     protected function findDomainAlias(string $domain): ?string
     {
         $domainAlias = parent::findDomainAlias($domain);

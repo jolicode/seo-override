@@ -24,7 +24,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class SymfonyTest extends KernelTestCase
 {
-    const NOT_OVERRIDDEN_HOMEPAGE_CONTENT = <<<'HTML'
+    public const NOT_OVERRIDDEN_HOMEPAGE_CONTENT = <<<'HTML'
 <html>
     <head>
         <title>old title for homepage</title>
@@ -73,7 +73,7 @@ HTML;
         $manager->flush();
     }
 
-    public function testItOverridesSeoHandledWithDoctrineFetcher()
+    public function testItOverridesSeoHandledWithDoctrineFetcher(): void
     {
         $expected = <<<'HTML'
 <html>
@@ -93,7 +93,7 @@ HTML;
         $this->assertSame($expected, $response->getContent());
     }
 
-    public function testItOverridesSeoHandledWithInMemoryFetcher()
+    public function testItOverridesSeoHandledWithInMemoryFetcher(): void
     {
         $expected = <<<'HTML'
 <html>
@@ -113,7 +113,7 @@ HTML;
         $this->assertSame($expected, $response->getContent());
     }
 
-    public function testItOverridesSeoHandledWithPhpFetcher()
+    public function testItOverridesSeoHandledWithPhpFetcher(): void
     {
         $expected = <<<'HTML'
 <html>
@@ -133,14 +133,14 @@ HTML;
         $this->assertSame($expected, $response->getContent());
     }
 
-    public function testItDoesNotOverrideSeoWhenNoFetcherMatching()
+    public function testItDoesNotOverrideSeoWhenNoFetcherMatching(): void
     {
         $response = $this->call('/', 'domain_unknown.com');
 
         $this->assertSame(self::NOT_OVERRIDDEN_HOMEPAGE_CONTENT, $response->getContent());
     }
 
-    public function testItDoesNotOverrideSeoWhenNoContentOrBinaryResponse()
+    public function testItDoesNotOverrideSeoWhenNoContentOrBinaryResponse(): void
     {
         $response = $this->call('/download', 'localhost');
 
@@ -148,7 +148,7 @@ HTML;
         $this->assertFalse($response->getContent());
     }
 
-    public function testItDoesNotOverrideSeoWhenNo2XXResponse()
+    public function testItDoesNotOverrideSeoWhenNo2XXResponse(): void
     {
         $expected = <<<'HTML'
 <html>
@@ -169,7 +169,7 @@ HTML;
         $this->assertSame($expected, $response->getContent());
     }
 
-    public function testItDoesNotOverrideSeoWhenRequestPathDoesNotMatch()
+    public function testItDoesNotOverrideSeoWhenRequestPathDoesNotMatch(): void
     {
         $expected = <<<'HTML'
 <html>
@@ -190,7 +190,7 @@ HTML;
         $this->assertSame($expected, $response->getContent());
     }
 
-    public function testItDoesNotOverrideSeoWhenRequestUseNotAllowedAction()
+    public function testItDoesNotOverrideSeoWhenRequestUseNotAllowedAction(): void
     {
         $response = $this->call('/', 'localhost', 'PUT');
 
@@ -198,7 +198,7 @@ HTML;
         $this->assertSame(self::NOT_OVERRIDDEN_HOMEPAGE_CONTENT, $response->getContent());
     }
 
-    public function testItDoesNotOverrideSeoWhenRequestIsXhr()
+    public function testItDoesNotOverrideSeoWhenRequestIsXhr(): void
     {
         $response = $this->call('/', 'localhost', 'GET', [
             'X-Requested-With' => 'XMLHttpRequest',

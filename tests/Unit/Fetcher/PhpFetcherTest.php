@@ -16,14 +16,14 @@ use PHPUnit\Framework\TestCase;
 
 class PhpFetcherTest extends TestCase
 {
-    public function testItReturnsNullWhenNotExistingFileGivenInNonStrictMode()
+    public function testItReturnsNullWhenNotExistingFileGivenInNonStrictMode(): void
     {
         $fetcher = new PhpFetcher(__DIR__ . '/../Fixtures/PhpFetcher/not_existing_file.php', false);
 
         self::assertNull($fetcher->fetch('/url', 'domain_alias_1'));
     }
 
-    public function testItThrowsExceptionWhenNotExistingFileGivenInStrictMode()
+    public function testItThrowsExceptionWhenNotExistingFileGivenInStrictMode(): void
     {
         $fetcher = new PhpFetcher(__DIR__ . '/../Fixtures/PhpFetcher/not_existing_file.php', true);
 
@@ -35,14 +35,14 @@ class PhpFetcherTest extends TestCase
         }
     }
 
-    public function testItReturnsNullWhenIncludedFileDoesNotReturnAnArrayInNonStrictMode()
+    public function testItReturnsNullWhenIncludedFileDoesNotReturnAnArrayInNonStrictMode(): void
     {
         $fetcher = new PhpFetcher(__DIR__ . '/../Fixtures/PhpFetcher/no_array_returned.php', false);
 
         self::assertNull($fetcher->fetch('/url', 'domain_alias_1'));
     }
 
-    public function testItThrowsExceptionWhenIncludedFileDoesNotReturnAnArrayInStrictMode()
+    public function testItThrowsExceptionWhenIncludedFileDoesNotReturnAnArrayInStrictMode(): void
     {
         $fetcher = new PhpFetcher(__DIR__ . '/../Fixtures/PhpFetcher/no_array_returned.php', true);
 
@@ -54,14 +54,14 @@ class PhpFetcherTest extends TestCase
         }
     }
 
-    public function testItReturnsNullWhenIncludedFileReturnAnEmptyArray()
+    public function testItReturnsNullWhenIncludedFileReturnAnEmptyArray(): void
     {
         $fetcher = new PhpFetcher(__DIR__ . '/../Fixtures/PhpFetcher/empty_array.php', false);
 
         self::assertNull($fetcher->fetch('/url', 'domain_alias_1'));
     }
 
-    public function testItReturnsSeoWhenIncludedFileContainsMatchingOverrides()
+    public function testItReturnsSeoWhenIncludedFileContainsMatchingOverrides(): void
     {
         $fetcher = new PhpFetcher(__DIR__ . '/../Fixtures/PhpFetcher/sample.php', false);
 

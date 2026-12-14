@@ -36,7 +36,7 @@ class SeoOverrideExtension extends Extension
         }
     }
 
-    private function registerFetchersConfiguration(array $fetchers, ContainerBuilder $container, YamlFileLoader $loader)
+    private function registerFetchersConfiguration(array $fetchers, ContainerBuilder $container, YamlFileLoader $loader): void
     {
         // This parameter will only be used in the compiler pass
         $container->setParameter('seo_override.fetchers_configuration', $fetchers);
@@ -48,12 +48,12 @@ class SeoOverrideExtension extends Extension
         }
     }
 
-    private function registerDomainsConfiguration(array $domains, ContainerBuilder $container)
+    private function registerDomainsConfiguration(array $domains, ContainerBuilder $container): void
     {
         $container->setParameter('seo_override.domains', $domains);
     }
 
-    private function registerEncodingConfiguration(?string $encoding, ContainerBuilder $container)
+    private function registerEncodingConfiguration(?string $encoding, ContainerBuilder $container): void
     {
         if (!$encoding) {
             return;
@@ -65,7 +65,7 @@ class SeoOverrideExtension extends Extension
         ;
     }
 
-    private function registerBlacklistersConfiguration(array $blacklisters, ContainerBuilder $container)
+    private function registerBlacklistersConfiguration(array $blacklisters, ContainerBuilder $container): void
     {
         // This parameter will only be used in the compiler pass
         $container->setParameter('seo_override.blacklisters_configuration', $blacklisters);

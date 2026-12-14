@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 
 class InMemoryFetcherTest extends TestCase
 {
-    public function testItReturnsNullWhenNoOverridesGiven()
+    public function testItReturnsNullWhenNoOverridesGiven(): void
     {
         $fetcher = new InMemoryFetcher([]);
 
@@ -24,7 +24,7 @@ class InMemoryFetcherTest extends TestCase
         self::assertNull($fetcher->fetch('/url1', null));
     }
 
-    public function testItReturnsNullWhenNoneOverrideForDomains()
+    public function testItReturnsNullWhenNoneOverrideForDomains(): void
     {
         $fetcher = new InMemoryFetcher([
             'domain_alias_1' => null,
@@ -36,7 +36,7 @@ class InMemoryFetcherTest extends TestCase
         self::assertNull($fetcher->fetch('/url1', null));
     }
 
-    public function testItReturnsNullWithNoMatchingOverrides()
+    public function testItReturnsNullWithNoMatchingOverrides(): void
     {
         $fetcher = new InMemoryFetcher([
             'domain_alias_1' => [],
@@ -49,7 +49,7 @@ class InMemoryFetcherTest extends TestCase
         self::assertNull($fetcher->fetch('/url1', null));
     }
 
-    public function testItReturnsNullWithInvalidMatchingOverrides()
+    public function testItReturnsNullWithInvalidMatchingOverrides(): void
     {
         $fetcher = new InMemoryFetcher([
             'domain_alias_1' => [
@@ -68,7 +68,7 @@ class InMemoryFetcherTest extends TestCase
         self::assertNull($fetcher->fetch('/url1', null));
     }
 
-    public function testItReturnsSeoWithMatchingOverrides()
+    public function testItReturnsSeoWithMatchingOverrides(): void
     {
         $fetcher = new InMemoryFetcher([
             'domain_alias_1' => [
@@ -98,7 +98,7 @@ class InMemoryFetcherTest extends TestCase
         self::assertNull($seo3->getTitle());
     }
 
-    public function testItReturnsSeoWithMatchingOverridesFromRightDomain()
+    public function testItReturnsSeoWithMatchingOverridesFromRightDomain(): void
     {
         $fetcher = new InMemoryFetcher([
             'domain_alias_1' => [
@@ -124,7 +124,7 @@ class InMemoryFetcherTest extends TestCase
         self::assertSame('title 2', $seo2->getTitle());
     }
 
-    public function testItReturnsCorrectlyHydratedSeoForMatchingOverrides()
+    public function testItReturnsCorrectlyHydratedSeoForMatchingOverrides(): void
     {
         $fetcher = new InMemoryFetcher([
             'domain_alias_1' => [
@@ -166,7 +166,7 @@ class InMemoryFetcherTest extends TestCase
         self::assertNull($seo2->getOgDescription());
     }
 
-    public function testItHandlesCatchAllDomain()
+    public function testItHandlesCatchAllDomain(): void
     {
         $fetcher = new InMemoryFetcher([
             '' => [

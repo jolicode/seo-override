@@ -1,6 +1,6 @@
 # Changes between versions
 
-## Not yet released
+## 0.8.0 (2026-12-14)
 
 * Add support for Symfony 7 and 8
 * Add support for Doctrine ORM 3 and DoctrineBundle 3

@@ -19,7 +19,7 @@ use Symfony\Component\DependencyInjection\Exception\LogicException;
 
 abstract class AbstractRegisterServicePass implements CompilerPassInterface
 {
-    public function process(ContainerBuilder $container)
+    public function process(ContainerBuilder $container): void
     {
         $serviceByAlias = $this->assertTagsDefineUniqueAliases(
             $container->findTaggedServiceIds($this->getTag())

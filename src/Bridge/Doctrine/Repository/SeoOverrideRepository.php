@@ -19,7 +19,7 @@ class SeoOverrideRepository extends EntityRepository
     /**
      * @return SeoOverride|null
      */
-    public function findOneForPathAndDomain(string $path, string $domainAlias = null)
+    public function findOneForPathAndDomain(string $path, ?string $domainAlias = null)
     {
         $qb = $this->createQueryBuilder('s')
             ->andWhere('s.hashedPath = :hashedPath')

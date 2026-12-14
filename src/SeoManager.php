@@ -34,7 +34,7 @@ class SeoManager
      * @param string[]  $domains
      * @param Seo       $seo
      */
-    public function __construct(array $fetchers, array $domains, Seo $seo = null)
+    public function __construct(array $fetchers, array $domains, ?Seo $seo = null)
     {
         $this->fetchers = $fetchers;
         $this->domains = $domains;
@@ -94,7 +94,7 @@ class SeoManager
      *
      * @return Seo|null
      */
-    public function fetch(Fetcher $fetcher, string $path, string $domainAlias = null)
+    public function fetch(Fetcher $fetcher, string $path, ?string $domainAlias = null)
     {
         // Try for the requested domain if it's known
         if ($domainAlias && $seo = $fetcher->fetch($path, $domainAlias)) {

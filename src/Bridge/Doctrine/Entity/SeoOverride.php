@@ -69,7 +69,7 @@ class SeoOverride
         return $this->domainAlias;
     }
 
-    public function setDomainAlias(string $domainAlias = null)
+    public function setDomainAlias(?string $domainAlias = null)
     {
         $this->domainAlias = $domainAlias;
     }

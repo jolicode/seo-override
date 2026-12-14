@@ -37,7 +37,7 @@ class PhpFetcher implements Fetcher
         $this->strict = $strict;
     }
 
-    public function fetch(string $path, string $domainAlias = null)
+    public function fetch(string $path, ?string $domainAlias = null)
     {
         if (!$this->inMemoryFetcher) {
             $overrides = [];

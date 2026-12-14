@@ -50,7 +50,7 @@ class InMemoryFetcher implements Fetcher
         $this->overrides = $overrides;
     }
 
-    public function fetch(string $path, string $domainAlias = null)
+    public function fetch(string $path, ?string $domainAlias = null)
     {
         $domainAlias = $domainAlias ?: '';
 

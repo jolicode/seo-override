@@ -30,7 +30,7 @@ class DoctrineFetcher implements Fetcher
         $this->registry = $registry;
     }
 
-    public function fetch(string $path, string $domainAlias = null)
+    public function fetch(string $path, ?string $domainAlias = null)
     {
         $repository = $this->registry->getManagerForClass(SeoOverride::class)->getRepository(SeoOverride::class);
 

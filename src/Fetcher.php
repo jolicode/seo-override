@@ -20,5 +20,5 @@ interface Fetcher
     /**
      * @return Seo|null
      */
-    public function fetch(string $path, string $domainAlias = null);
+    public function fetch(string $path, ?string $domainAlias = null);
 }

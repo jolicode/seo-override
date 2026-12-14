@@ -20,7 +20,7 @@ class SeoManager extends BaseSeoManager
     protected $data = [];
     private $fetchersMapping;
 
-    public function __construct(array $fetchers, array $domains, Seo $seo = null, array $fetchersMapping)
+    public function __construct(array $fetchers, array $domains, ?Seo $seo, array $fetchersMapping)
     {
         parent::__construct($fetchers, $domains, $seo);
 
@@ -65,9 +65,9 @@ class SeoManager extends BaseSeoManager
     /**
      * {@inheritdoc}
      */
-    public function fetch(Fetcher $fetcher, string $path, string $domainAlias = null): ?Seo
+    public function fetch(Fetcher $fetcher, string $path, ?string $domainAlias = null): ?Seo
     {
-        $callback = function (string $path, string $domainAlias = null, Seo $seo = null) use ($fetcher) {
+        $callback = function (string $path, ?string $domainAlias = null, ?Seo $seo = null) use ($fetcher) {
             $this->data['fetchers'][] = [
                 'type' => array_search(\get_class($fetcher), $this->fetchersMapping, true),
                 'class' => \get_class($fetcher),

@@ -6,3 +6,6 @@ composer.lock
 
 .php_cs.cache
 .phpunit.result.cache
+
+tests/Functional/Fixtures/symfony/config/reference.php
+tests/Functional/Fixtures/symfony/config/schema.json

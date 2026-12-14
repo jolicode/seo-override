@@ -40,7 +40,7 @@ class SeoOverride
 
     public function __construct()
     {
-        $this->seo = new Seo;
+        $this->seo = new Seo();
     }
 
     public function getId()
